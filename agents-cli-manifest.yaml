@@ -1,0 +1,36 @@
+# agents-cli-manifest.yaml
+# Generated to describe the scaffolded ADK 2.0 project for Agents CLI tooling.
+# (Mirrors `agents-cli scaffold create refund-sentinel --deployment-target agent_runtime`.)
+
+apiVersion: agents-cli/v1
+kind: Agent
+metadata:
+  name: refund-sentinel
+  description: >-
+    Autonomous refund triage & approval agent. Auto-approves small, in-policy,
+    low-risk refunds; routes large or risky ones to a human via HITL.
+  track: agents-for-business
+spec:
+  framework: google-adk
+  adkVersion: "2.0"
+  language: python
+  sourceDir: refund_sentinel          # <agent_dir> — contains agent.py (NOT "app")
+  entrypoint: refund_sentinel.agent:root_agent
+  model:
+    provider: google-ai-studio        # Gemini API key auth (no Vertex AI)
+    name: gemini-2.5-flash
+  deploymentTarget: agent_runtime
+  components:
+    workflow: refund_sentinel/agent.py
+    mcpServer: refund_sentinel/mcp_server.py
+    security: refund_sentinel/security.py
+    ambientApp: refund_sentinel/fast_api_app.py
+  capabilities:
+    - graph-workflow
+    - multi-agent
+    - agent-tool-delegation
+    - mcp-toolset
+    - human-in-the-loop
+    - pii-redaction
+    - prompt-injection-defense
+    - structured-audit-log
